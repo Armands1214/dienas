@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daudz laimes, mīļā! 🎂</title>
+  <style>
+    :root{
+      --bg1:#0f172a; --bg2:#1e293b; --accent:#ff5e99; --accent2:#7c3aed;
+      --card:#111827ee; --text:#e5e7eb; --muted:#94a3b8; --ok:#22c55e; --err:#ef4444;
+    }
+    body{margin:0; font-family:sans-serif; background:linear-gradient(135deg,var(--bg1),var(--bg2)); color:var(--text); display:flex; flex-direction:column; min-height:100vh;}
+    .container{flex:1; display:grid; place-items:center; padding:24px;}
+    .card{background:var(--card); border-radius:20px; padding:20px; max-width:800px; width:100%;}
+    .title{font-size:24px; font-weight:bold;}
+    .subtitle{color:var(--muted); margin-bottom:20px;}
+    .message{margin:20px 0;}
+    .envelope{margin:20px 0; text-align:center;}
+    .letter-card{background:#fff1; border-radius:12px; padding:16px; margin-top:16px; display:none;}
+    .btn{background:linear-gradient(90deg,var(--accent),var(--accent2)); border:none; padding:12px 20px; border-radius:8px; color:white; font-weight:bold; cursor:pointer;}
+    .corner{position:absolute; right:20px; bottom:20px; display:none;}
+    .quiz{display:none;}
+    .quiz.open{display:block; margin-top:20px;}
+    .question{margin:12px 0;}
+    .final{display:none; margin-top:20px;}
+    .final.open{display:block;}
+    .final .letter-card{display:block;}
+    footer{text-align:center; font-size:13px; color:var(--muted); margin:20px 0;}
+  </style>
+</head>
+<body>
+<div class="container">
+  <main class="card">
+    <h1 class="title">Daudz laimes dzimšanas dienā Ligi! 🥳</h1>
+    <div class="subtitle">No manis tev — maza, bet sirsnīga dāvana no 🇱🇻 uz 🇳🇱</div>
+    <p class="message">Šo lapu uztaisīju tev - jo dažreiz virtuālās vēstules var vieglāk un drošāk nogādāt nekā fiziskās, bet apakšā ir mana vēstule tev.</p>
+    <div class="envelope">
+      <button id="openLetter" class="btn">Atvērt manu vēstuli ✨</button>
+      <div id="letter" class="letter-card">
+        <p>Mums abiem jau ir 28 gadi un rekā dzīve mūs atkal ir savedusi kopā, ne līdz galam, šķir attālums, bet ir atkal savedusi kopā. Lai kāda situācija pašlaik nebūtu, es tiešām ceru, ka tev viss izdosies un mums abiem viss izdosies, vajag tikai nedaudz drosmi un uzdrīkstēšanos. Un es tiešām varu pateikt, ja viss tā ir noticies, tad tas nozīmē kaut ko, tam visam ir jēga. Ir jāpārvar bailes, vilcināšana un viss pārējais. Tieši tāpēc es tev sūtu - daudz prieka, uzdrīkstēšanos un drosmi!</p>
+        <button id="quizOpen" class="btn" style="margin-top:10px;">atvērt</button>
+      </div>
+    </div>
+
+    <div id="quiz" class="quiz">
+      <div class="question">1. Kurš datums ir mūsu datums?<br>
+        <label><input type="radio" name="q1" value="28.oktobris">28.oktobris</label><br>
+        <label><input type="radio" name="q1" value="13.Janvāris">13.Janvāris</label><br>
+        <label><input type="radio" name="q1" value="21 Jūnijs">21 Jūnijs</label>
+      </div>
+      <div class="question">2. Kur mums bija pirmais skūpsts?<br>
+        <label><input type="radio" name="q2" value="pie manis">pie manis</label><br>
+        <label><input type="radio" name="q2" value="Trubā">Trubā</label><br>
+        <label><input type="radio" name="q2" value="Pie tevis">Pie tevis</label>
+      </div>
+      <div class="question">3. Ko mēs darijām 21.martā 2018.gadā?<br>
+        <label><input type="radio" name="q3" value="Palikām nakti pie tevis">Palikām nakti pie tevis</label><br>
+        <label><input type="radio" name="q3" value="Tev bija jāstrādā, nebija laika">Tev bija jāstrādā, nebija laika</label><br>
+        <label><input type="radio" name="q3" value="Braucām autobusā uz kalniem">Braucām autobusā uz kalniem</label>
+      </div>
+      <div class="question">4. Ko mēs darijām 17.septembrī 2017.gadā?<br>
+        <label><input type="radio" name="q4" value="Braucām uz alfu un satikām Gertaru">Braucām uz alfu un satikām Gertaru</label><br>
+        <label><input type="radio" name="q4" value="Gājām satikt Artūru">Gājām satikt Artūru</label><br>
+        <label><input type="radio" name="q4" value="Gājām uz Bābelīti">Gājām uz Bābelīti</label>
+      </div>
+      <div class="question">5. Kāds bija mans Braslas ielas durvju kods?<br>
+        <label><input type="radio" name="q5" value="28#5201">28#5201</label><br>
+        <label><input type="radio" name="q5" value="26#7011">26#7011</label><br>
+        <label><input type="radio" name="q5" value="28*5024">28*5024</label>
+      </div>
+      <div class="question">6. Kur ir mājas?<br>
+        <input type="text" id="q6" placeholder="ieraksti atbildi...">
+      </div>
+      <button id="submitQuiz" class="btn">Iesniegt</button>
+    </div>
+
+    <div id="final" class="final">
+      <h2 class="title">Vēl viena vēstule</h2>
+      <div class="letter-card">
+        <p style=\"white-space:pre-wrap\">Es šo neesmu teikusi nevienam, un es ceru, ka tu arī to paturēsi pie sevis. Es pat nezinu vai to vispār vajag teikt un vai tu tu gribi dzirdēt, bet es ļoti mīlu Ferry bet es nekad neesmu vairs spējusi atvērt savu sirdi tik ļoti, kā pret tevi. Un mani tas šausmīgi grauž. Es viņam uzticos vairāk kā tev, un mūsu attiecības ir nu pilnībā nesalīdzināmas, kā tas bija ar tevi, bet es biju tik ļoti sāpināta, ka tagad vairs vienkārši nespēju atvērt savu sirdi līdz mamsimam, aiz bailēm, ka atkal tikšu sāpināta.
+
+Es nezinu kā uz to reaģēt, man prieks, ka es spēju tev pacelt garīgo , bet lūdzu, lūdzu nepacel uz augšu vecās jūtas ar visu šo 🙁
+
+Man ir grūti būt ar cilvēkiem un teikt viņiem to ko es domāju, parasti es visam teiktajam piekrītu vsi pamāju ar galvu , kaut arī patiesībā tā nedomāju. Man ir grūti būt atklātai un es nepārtraukti meklēju cilvēku validation, pat ja man tas cilvēks neinteresē. Es nezinu, kā to sauc latviski bet es esmu ļoti liels people pleaser. Es tev šo saku, jo man ir pāris loetas, ko gribu uzjautāt un pateikt, bet manī iekšā sēž tā baile, ka tu to uztversi nepareizi, vai pārpratīsi vai vienkārši sāksi mani ienīst. Un es zinu, tam nevajadzētu mani uztraukt, bet man tā ir ar visiem. Un ar tevi mūs vieno pagātne, kas vēl jo vairāk padziļina šo sajūtu. Bet es gribu tev uzdot jautājumu, lai pašai būtu mierīgi ap prātu.
+
+Manliekās, ka es neesmu tev tikusi pāri. Un es nezinu vai jebkad vispār tikšu. Tu esi tik dziļi iemiesojies manā sirdī, ka katru reizi kā mēs komunicējam, tas viss nāk uz augšu. Es par tevi esmu tik bieži domājusi, tik bieži iztēlojusies, ka mēs saejam atkal kopā, bet es zinu, ka nespēšu nekad pieņemt lēmumu par labu tev, kamēr esmu attiecībās ar citu. Būt ar tevi mani biedē, bet tik šausmīgi kārdina. Un šīs sarakstes nenāk man par labu, jo es katru dienu domāju par tevi vairāk un vairāk. Es gribu teikt, ka mums ir jāpārtrauc sarakstīties, bet tai pat laikā es to tik ļoti nevēlos.
+
+Man diezgan bieži ir slikti ar mentālo, es palieku emocionāla, neredzu jēgu daudz kam vairs, vispār nesaprotu, ko es daru ar savu dzīvi.  Kā arī man vecāki brauc nākamo nedēļu pie manis un tāda sajūta, ka jo tuvāk viņi ir, jo emocionālāka es esmu. MAn tik ļoti pietrūkst, ka viņu nav blakus, ka nu jā, raudu par to bieži. Pa
+
+Virsu tam, man arī nedaudz uzsita vēl mūsu čatošana. Zin kā līdz šim es visu laiku biju domājusi, ka tev iet slikti, un ka es esmu izdarījusi pareizo izvēli aizejot no tevis. Ka es pati būtu ļoti slikti dzīvojusi un tā. Bet tagad atkal runājot, visas emocijas nāk uz augšu un sākās visas tās domas, a ja nu nē. Ja nu es izdarīju nepareizi? Ja nu es par maz cīnījos par mums? Tas viss nāk uz āru un man tas ļoti nepatīk. Viss vienkārši iet liela mikslī kopā un es nespēju padomāt \"kas bijis bijis\" man stulbā smadzene tik domā jaunus scenārijus, par to kā varēja būt, un es vienkārši to nevaru apstādināt. Es jau kādu laiku neesmu dzīvojusi tikai un vienīgi realitātē, manliekas, mana galva ir izdomājusi tūkstošiem scenāriju par pilnībā visām iespējamībām, kas varēja notikt manā dzīvē. Nu un tās domas arī ir tās, kas man noved mentāli diezgan zemu.
+
+Es negribu tev teikt precīzi ko un kā, bet es pajautāju universs zīmi par vienu lietu un nākamajā dienā tā zīme atnāca. Bet es biju ļoti neprecīza savā jautājumā un es tagad nezinu, ko tas nozīmē un vai man uz to skatīties pozitīvi vai negatīvi 😁 (nest krustu)
+
+Es nekad ne ar vienu neesmu izjutusi tik lielu connection kā ar tevi. To kaisli, domu gājienu, pilnībā visu. Jau kops dienas, kad tu man uzrakstīji tas atvēra kaut kādu emociju maisu vaļā. Sākumā es domāji, nu neko nedaudz parunāsim un virzīšos ar savu dzīvi uz priekšu. Bet nē, mēs turpinājām sarakstīties. Un man tas turpināja patikt. Bet.. es to vairāk nevaru turpināt, ir atnācis vaļā pārāk daudz. Lietas, ko es vairs negribēju atcerēties. Jā es tevi mīlēšu vienmēr, bet es to gribu atstāt kaut kur dziļi dziļi nobāztu lejā. Es negribu par to domāt, un es negribu to just. Es mentālu to visu nespēju pavilkt. Es zinu kā man būtu jājūtās, es apzinos, ko es daru un es apzinos, kā tas viss izskatās no malas. Un es domāju domas, par kurām man ir kauns un dusmas pašai uz sevi. Es ceru uz lietām ko es nespēju iegūt. Un ja man ir izvēle, tad tā izvēle ir 100% uz tagadējo dzīvi, tīri tāpēc, ka es zinu, ko es no tās iegūšu, man ir blakus vīrietis, kurš ir gatavs atdot visu sevi, lai es justos laimīga un es pretī viņam dodu emotional wreck. Es negribu to zaudēt uz iespējamības, ka mums kaut kas varētu izdoties. Jā tu esi mainījies un es saprotu, ka būtu labāk kā agrāk, bet tā nav tikpat simtprocentīga garantija, kā man ir tagad. Es drošvien turpināšu cerēt un domāt par tādu iespējamību visu savu mūžu, bet es nebūšu tā, kas aizies no stabilām, lieliskām attiecībām. Es to nevaru, es neesmu tik spēcīga. Piedod. Varbūt nākotnē, varbūt nē. Varbūt es kādu dienu to varēšu piedāvāt, bet tev no tavas puses tas jau būs pagājis. Es to visu pieņemšu, jo šobrīd tā ir mana izvēle un man būs jāsadzīvo ar visām nākotnes sekām.
+
+Es tev pateikšu par to zīmi, ko es prasīju visumā. Es prasīju, lai visums dod man zīmi, lai es zinu, ko darīt un burtiski nākamajā dienā man parādījās tiktoks ar \"nest krustu\". Es nekad mūžā to nebiju dzirdējusi izņemot, kad tu man to pateici un tad tiktoks. Es nezinu, ko tas nozīmē, ko man darīt, vai esmu pareizā vietā vai nē. Vai es nesu to krustu tagad vai nestu esot ar tevi. Nav ne jausmas. Bet jā, es gribēju, lai zini.
+
+Es nezinu, kāpēc tu man vispār uzrajstīji. Man būtu pieticis ar to, ja tu parunātu ar Elīnu un viņa man to visu atstāstītu. Jā, man jau bija sliktāk pirms mēs sākām runāt. Es par tevi domāju ilgi, bet es zināju, ka es tam tiktu pāri. Tagad? Tagad tas būs simtsreiz grūtāk. Bet es to izdarīšu. Un kas to lai zin, varbūt kaut kad. Stulbi tā teikt, bet es uz to pat ceru.
+
+Es nevaru beigt skatīties vai tu man esi atsūtījis, kādu ziņu. Es tevi esmu nomutojusi for obvious reasons , līdz ar to man nākās atvērt to stulbo app un paskatīties. Katru reizi, kā es tur ieeju es sabēdājos, bet tai pat laikā priecājos, jo tikt tev pāri būs vieglāk, ja nekomunicēsim.
+
+Es vispār tagad cenšos neiet šajā app, bet tu man esi nomutos un es nevaru nepaskatīties vai kaut kas nav atnācis. Bet negribi pastāstīt vairāk par to zīmi? Un tad gan viss. Vsirs neatbildēšu un tu arī nerakstīsi.
+
+Starpcitu, es jau sākumā teicu, ka īsti neizmantoju telegram. Es ik pa reizei te ieeju, tākā ja nu kas tu vienmēr vari droši rakstīt, bet reizēm var gadīties, ka es neieeju un neredzu tavu ziņu. Takā, ja kaut kas ir urgent raksti tiktok.
+
+Es tiešām ticu, ka mums nākotne ir paredzēta kopā. Varbūt tas nenotiks pēc mēneša, gada vai pieciem, bet es zinu, ka kādreiz tas notiks. Tā pat es arī domāju, ka šis ir laiks, kad mums vēl ir jāturpina iet katram savs ceļš. Mums ir jāturpina augt un attīstīties, jāsakārto mentālā veselība, tā lai brīdī, kad mums ir dota otrā iespēja, mēs to varam izbaudīt uz visiem 100%, bez liekām domām un uztraukumiem. Es tiešām tam ticu.
+
+Tu biji rakstījis, ka tu jūti, ka man vajag pārmaiņas, ka mans ķermenis saka ko es patiesībā jūtu. Es pieļauju, ka tā arī ir, bet nevaru vienkārši no šī visa aiziet. It īpaši tagad, esot pilna ar atkal paceltām emocijām. Ja es aiziešu, es gribu aiziet tāpēc, ka es zināju, ka tā vajag, tāpēc, ka es jutu, ka tā būs labāk, nevis tàpēc, ka šajā momentā gribēji tevi. Tu mani sit ārā no visām sliedēm, es nespēju racionāli padomāt, kad sarakstos ar tevi. Es tevi gribēšu vienmēr, bet es negribu lai mana izvēle būtu apmāta tikai ar tevi. Es gribu to darīt pareizi.
+
+Mēs parunājām tikai pāris dienas, bet man jau pietrūkst tev stāstīt, par maniem jaunumiem. Šodien bija intervija. Gāja labi, ļoti pozitīvi. Es nevaru saprast vai gribu tieši to darbu vai nē, bet tā būtu lieliska pieredze un noteikti labs veids, kā kļūt atkal sociālai. Jāskatās vai viņi vispār mano pieņems, bet nu man likās diezgan pozitīvi.
+
+Tikko redzēju fb bildi 10 gadus atpakļ. Uzmini, kas par bildi? Pareizāk uzmini, ko mēs darījām tieši šodien (14/06) desmit gadus iepriekš? Gājām no Carnikavas uz Mangaļsalu. 10 gadi, iedomājies? Šausmas kā laiks skrien, nespēju tam noticēt. Labprāt, to izdarītu vēl kādreiz, bet to jau laiks rādīs.
+
+Es zinu, ka mēs vienojāmies nesarakstīties, bet es vienkārši nespēju beigt skatīties vai no tevis ir atnākusi kāda ziņa. Es to tik ļoti gaidu
+
+Ja mums būtu iespēja atkal būt kopā. Vai tu vispār spētu man uzticēties? Vai tu tā pat gribētu mani zinot, kā es bijus rīkojusies vai jutusies. 6 gadi ar tevi un man galvā sākas citas domas. 6 gadi ar viņu un atkal citas domas. Kas to lai zin, kas būs vēl pēc 6 gadiem. Ja nu man atkal nepietiek? Ja nu man atkal gribēsies vairāk un man nepietiks ar tevi? Man tik ļoti gribās domāt, ka pietiks, bet ja nu nē? Vai tu varēsi noticēt man, kad es neticēšu pati sev?</p>
+      </div>
+    </div>
+  </main>
+</div>
+<footer>❤️ Armands · 31/08/2025</footer>
+<script>
+  document.getElementById('openLetter').onclick = ()=>{
+    document.getElementById('letter').style.display='block';
+  };
+  document.getElementById('quizOpen').onclick = ()=>{
+    document.getElementById('quiz').classList.add('open');
+  };
+  document.getElementById('submitQuiz').onclick = ()=>{
+    let ok=true;
+    if(document.querySelector('input[name="q1"]:checked')?.value!=='28.oktobris') ok=false;
+    if(document.querySelector('input[name="q2"]:checked')?.value!=='Trubā') ok=false;
+    if(document.querySelector('input[name="q3"]:checked')?.value!=='Braucām autobusā uz kalniem') ok=false;
+    if(document.querySelector('input[name="q4"]:checked')?.value!=='Braucām uz alfu un satikām Gertaru') ok=false;
+    if(document.querySelector('input[name="q5"]:checked')?.value!=='28*5024') ok=false;
+    if(document.getElementById('q6').value.trim().toLowerCase()!=='tur kur ir sirds') ok=false;
+    if(ok){
+      document.getElementById('final').classList.add('open');
+      document.getElementById('quiz').classList.remove('open');
+      document.getElementById('final').scrollIntoView({behavior:'smooth'});
+    } else {
+      alert('Nav pareizi, pamēģini vēlreiz!');
+    }
+  };
+</script>
+</body>
+</html>
